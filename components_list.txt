@@ -1,0 +1,9 @@
+Hardware Components:
+- Arduino Uno (or compatible microcontroller)
+- LM35 Temperature Sensor
+- Jumper Wires
+- USB Cable
+- Breadboard (optional)
+
+Software:
+- Arduino IDE

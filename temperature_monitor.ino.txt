@@ -1,0 +1,21 @@
+// Embedded Temperature Monitoring System
+// Reads temperature from LM35 sensor and sends it via UART
+
+int sensorPin = A0;   // LM35 analog output connected to A0
+float temperature;
+
+void setup() {
+  Serial.begin(9600); // Start serial communication at 9600 baud
+}
+
+void loop() {
+  int sensorValue = analogRead(sensorPin);         // Read analog value (0-1023)
+  float voltage = sensorValue * (5.0 / 1023.0);   // Convert to voltage
+  temperature = voltage * 100;                     // LM35: 10 mV per °C
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+
+  delay(1000); // Wait 1 second before next reading
+}
